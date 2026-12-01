@@ -2,8 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Archive.org Song Search - Bob Comix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archive.org Song Search — Bob Comix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      color-scheme: light;
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-secondary: #7C3AED;
+      --accent-soft: #EFF6FF;
+      --accent-border: #DBEAFE;
+      --border: #E2E8F0;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 40px -8px rgba(37, 99, 235, 0.14), 0 8px 16px -4px rgba(15, 23, 42, 0.05);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -11,213 +34,482 @@
     }
 
     body {
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-      background: #0F172A;
-      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(at 15% 0%, rgba(37, 99, 235, 0.06) 0px, transparent 50%),
+        radial-gradient(at 85% 0%, rgba(124, 58, 237, 0.05) 0px, transparent 50%);
+      color: var(--text-primary);
       min-height: 100vh;
-      padding-bottom: 40px;
+      padding-bottom: 80px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
 
     header {
-      background: #1E293B;
-      color: white;
-      padding: 2em 1.5em;
+      position: relative;
+      background: linear-gradient(180deg, #FFFFFF 0%, rgba(248, 250, 252, 0.85) 100%);
+      padding: 4rem 1.5rem 3.5rem;
       text-align: center;
-      border-bottom: 1px solid #334155;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.35;
+      mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
     }
 
     h1 {
-      font-size: 2em;
-      font-weight: 700;
-      color: #38BDF8;
-      letter-spacing: 0.5px;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #0F172A 20%, #2563EB 70%, #7C3AED 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     header p {
-      margin-top: 8px;
-      color: #94A3B8;
-      font-size: 0.95em;
+      margin-top: 12px;
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      font-weight: 400;
     }
 
     .search-container {
-      max-width: 650px;
-      margin: 2.5em auto;
-      padding: 0 15px;
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      margin: -30px auto 3rem;
+      padding: 0 16px;
     }
 
     .search-bar {
       display: flex;
-      background: #1E293B;
-      padding: 6px;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-      transition: border-color 0.3s, box-shadow 0.3s;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 8px 8px 8px 20px;
+      border: 1px solid #CBD5E1;
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .search-bar:focus-within {
-      border-color: #38BDF8;
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14), var(--shadow-lg);
+    }
+
+    .search-icon {
+      display: flex;
+      align-items: center;
+      color: var(--text-muted);
+      margin-right: 12px;
+      transition: color 0.2s ease;
+    }
+
+    .search-bar:focus-within .search-icon {
+      color: var(--accent);
     }
 
     input[type="text"] {
       flex: 1;
-      padding: 14px 16px;
+      padding: 12px 4px;
       background: transparent;
       border: none;
-      color: #F8FAFC;
-      font-size: 1.05em;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 500;
       outline: none;
+      min-width: 0;
     }
 
     input[type="text"]::placeholder {
-      color: #64748B;
+      color: var(--text-muted);
+      font-weight: 400;
     }
 
-    button {
-      padding: 12px 24px;
-      background: linear-gradient(135deg, #0284C7, #38BDF8);
-      color: white;
+    .search-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      background: linear-gradient(135deg, var(--accent) 0%, #1D4ED8 100%);
+      color: #FFFFFF;
       border: none;
-      border-radius: 8px;
-      font-size: 1em;
-      font-weight: 600;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.2s, opacity 0.2s;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      flex-shrink: 0;
     }
 
-    button:hover {
-      opacity: 0.9;
+    .search-btn:hover {
+      background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.36);
+    }
+
+    .search-btn:active {
+      transform: translateY(0);
+    }
+
+    .quick-tags {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .quick-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .tag-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tag-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
       transform: translateY(-1px);
     }
 
     #results {
-      max-width: 800px;
+      max-width: 840px;
       margin: 0 auto;
-      padding: 0 15px;
+      padding: 0 16px;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding: 0 4px;
     }
 
     h3.results-heading {
-      color: #38BDF8;
-      margin-bottom: 15px;
-      font-size: 1.2em;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .results-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
     }
 
     ul {
       list-style: none;
-      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     li {
-      background: #1E293B;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 1.25em;
-      margin-bottom: 1.2em;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       opacity: 0;
-      animation: fadeInUp 0.4s ease forwards;
-      
+      animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 20px;
     }
 
     li:hover {
-      transform: translateY(-2px);
-      border-color: #38BDF8;
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.15);
+      transform: translateY(-3px);
+      border-color: #BFDBFE;
+      box-shadow: var(--shadow-lg);
     }
 
-    li:nth-child(1) { animation-delay: 0.05s; }
-    li:nth-child(2) { animation-delay: 0.1s; }
-    li:nth-child(3) { animation-delay: 0.15s; }
-    li:nth-child(4) { animation-delay: 0.2s; }
-    li:nth-child(5) { animation-delay: 0.25s; }
+    li:nth-child(1) { animation-delay: 0.03s; }
+    li:nth-child(2) { animation-delay: 0.07s; }
+    li:nth-child(3) { animation-delay: 0.11s; }
+    li:nth-child(4) { animation-delay: 0.15s; }
+    li:nth-child(5) { animation-delay: 0.19s; }
+    li:nth-child(n+6) { animation-delay: 0.23s; }
 
-    .song-info {
-      flex: 1;
-    }
-
-    .song-title {
-      font-size: 1.15em;
-      font-weight: 600;
-      color: #F8FAFC;
-      display: block;
-      margin-bottom: 8px;
+    .thumb-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
     }
 
     .song-thumb {
-      width: 72px;
-      height: 72px;
-      border-radius: 10px;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-      border: 1px solid #334155;
-      flex-shrink: 0;
-      transition: transform 0.2s;
+      display: block;
+      transition: transform 0.35s ease;
     }
 
     li:hover .song-thumb {
-      transform: scale(1.05);
-      border-color: #38BDF8;
+      transform: scale(1.06);
+    }
+
+    .song-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .song-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .song-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.01em;
+    }
+
+    .song-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-shell {
+      background: var(--bg-subtle);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
     }
 
     audio {
-      margin-top: 8px;
       width: 100%;
-      height: 44px;
-      border-radius: 22px;
+      height: 36px;
+      display: block;
       outline: none;
     }
 
-    audio::-webkit-media-controls-panel {
-      background: #0F172A;
-      border: 1px solid #334155;
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
     }
 
-    audio::-webkit-media-controls-current-time-display,
-    audio::-webkit-media-controls-time-remaining-display {
-      color: #94A3B8;
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .download-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 10px;
-      color: #38BDF8;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9em;
-      transition: color 0.2s;
+      padding: 7px 14px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .download-btn:hover {
-      color: #7DD3FC;
-      text-decoration: underline;
+    .download-btn:hover:not(:disabled) {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+    }
+
+    .download-btn:disabled {
+      opacity: 0.75;
+      cursor: wait;
+    }
+
+    .btn-spinner {
+      width: 13px;
+      height: 13px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .archive-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.82rem;
+      transition: all 0.2s ease;
+    }
+
+    .archive-link:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: #CBD5E1;
+    }
+
+    .track-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .format-pill {
+      background: #F1F5F9;
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .message {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3rem 2rem;
       text-align: center;
-      font-size: 1.1em;
-      color: #94A3B8;
-      margin-top: 2em;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
     }
 
-    .loading {
-      display: inline-block;
-      animation: pulse 1.5s ease-in-out infinite;
-      color: #38BDF8;
+    .message-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--accent-border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 14px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
 
     @keyframes fadeInUp {
       from {
         opacity: 0;
-        transform: translateY(15px);
+        transform: translateY(14px);
       }
       to {
         opacity: 1;
@@ -225,41 +517,173 @@
       }
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+    @media (max-width: 640px) {
+      header {
+        padding: 3rem 1.25rem 3rem;
+      }
+      li {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+      }
+      .thumb-wrap {
+        width: 100%;
+        height: 170px;
+      }
+      .search-bar {
+        padding: 6px 6px 6px 14px;
+      }
+      .search-btn {
+        padding: 12px 18px;
+      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>🎵 Bob Comix Song Engine</h1>
-    <p>Thanks to Internet Archive for providing free music streams and downloads!</p>
+    <div class="header-inner">
+      <span class="badge"><span class="badge-dot"></span>Free Audio Archive</span>
+      <h1>Bob Comix Song Engine</h1>
+      <p>Search, stream, and download free MP3 tracks directly from the Internet Archive.</p>
+    </div>
   </header>
 
   <div class="search-container">
     <div class="search-bar">
-      <input type="text" id="searchQuery" placeholder="Enter song or artist name...">
-      <button onclick="searchArchive()">Search</button>
+      <span class="search-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input type="text" id="searchQuery" placeholder="Enter song or artist name..." onkeydown="if(event.key === 'Enter') searchArchive()">
+      <button class="search-btn" onclick="searchArchive()">
+        <span>Search</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="quick-tags">
+      <span class="quick-label">Try:</span>
+      <button class="tag-btn" onclick="quickSearch('Jazz')">Jazz</button>
+      <button class="tag-btn" onclick="quickSearch('Classical Piano')">Classical Piano</button>
+      <button class="tag-btn" onclick="quickSearch('Synthwave')">Synthwave</button>
+      <button class="tag-btn" onclick="quickSearch('Lo-Fi')">Lo-Fi</button>
     </div>
   </div>
 
   <div id="results"></div>
 
   <script>
+    const FALLBACK_THUMB = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#EFF6FF"/>
+            <stop offset="100%" stop-color="#EDE9FE"/>
+          </linearGradient>
+        </defs>
+        <rect width="96" height="96" fill="url(#g)"/>
+        <circle cx="48" cy="48" r="22" fill="#FFFFFF" opacity="0.85"/>
+        <path d="M45 55V39l14-3v16" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="42" cy="55" r="3.5" fill="#2563EB"/>
+        <circle cx="56" cy="52" r="3.5" fill="#7C3AED"/>
+      </svg>`
+    );
+
+    const DOWNLOAD_ICON = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>`;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatSize(bytes) {
+      if (!bytes || isNaN(bytes)) return "";
+      const mb = (Number(bytes) / (1024 * 1024)).toFixed(1);
+      return `${mb} MB`;
+    }
+
+    function quickSearch(term) {
+      document.getElementById("searchQuery").value = term;
+      searchArchive();
+    }
+
+    async function downloadFile(btn) {
+      const url = btn.dataset.url;
+      const filename = btn.dataset.filename || "track.mp3";
+      const originalHtml = btn.innerHTML;
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="btn-spinner"></span> Downloading...`;
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const tempLink = document.createElement("a");
+        tempLink.href = blobUrl;
+        tempLink.download = filename;
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        tempLink.remove();
+
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+        btn.innerHTML = `${DOWNLOAD_ICON} Downloaded!`;
+      } catch (err) {
+        console.error("Blob download failed:", err);
+        window.open(url, "_blank", "noopener");
+        btn.innerHTML = `${DOWNLOAD_ICON} Opened Tab`;
+      } finally {
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }, 2000);
+      }
+    }
+
     async function searchArchive() {
       const query = document.getElementById("searchQuery").value.trim();
       const resultsDiv = document.getElementById("results");
 
       if (!query) {
-        resultsDiv.innerHTML = "<div class='message'>⚠️ Please enter a song name.</div>";
+        resultsDiv.innerHTML = `
+          <div class="message">
+            <div class="message-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <div>Please enter a song or artist name to search.</div>
+          </div>`;
         return;
       }
 
-      resultsDiv.innerHTML = "<div class='message loading'>⏳ Searching Archive.org...</div>";
+      resultsDiv.innerHTML = `
+        <div class="message">
+          <div class="spinner"></div>
+          <div>Searching Archive.org for <strong>"${escapeHtml(query)}"</strong>...</div>
+        </div>`;
 
-      const apiUrl = `https://archive.org/advancedsearch.php?q=title:"${encodeURIComponent(query)}"+AND+mediatype:audio&fl[]=identifier&fl[]=title&rows=5&page=1&output=json`;
+      const apiUrl = `https://archive.org/advancedsearch.php?q=title:"${encodeURIComponent(query)}"+AND+mediatype:audio&fl[]=identifier&fl[]=title&fl[]=creator&rows=6&page=1&output=json`;
 
       try {
         const response = await fetch(apiUrl);
@@ -272,65 +696,92 @@
             const fileData = await fileResponse.json();
             return { item, fileData };
           });
-          
-          const results = await Promise.all(metadataPromises);
 
-          let html = "<h3 class='results-heading'>Search Results</h3><ul>";
+          const results = await Promise.all(metadataPromises);
+          let cardsHtml = "";
+          let trackCount = 0;
+
           for (const { item, fileData } of results) {
             const identifier = item.identifier;
-            const title = item.title;
+            const title = Array.isArray(item.title) ? item.title[0] : (item.title || identifier);
+            const creator = Array.isArray(item.creator) ? item.creator.join(", ") : (item.creator || "Internet Archive Audio");
 
             let imageUrl = `https://archive.org/services/img/${identifier}`;
-            
             if (fileData.files && Array.isArray(fileData.files)) {
-              const imageFile = fileData.files.find(f => 
+              const imageFile = fileData.files.find(f =>
                 f.name && (f.name.endsWith(".jpg") || f.name.endsWith(".png") || f.name.endsWith(".jpeg"))
               );
               if (imageFile) {
-                imageUrl = `https://archive.org/download/${identifier}/${imageFile.name}`;
+                imageUrl = `https://archive.org/download/${identifier}/__ia_thumb.jpg`;
               }
             }
 
-            const mp3Files = fileData.files && Array.isArray(fileData.files) 
+            const mp3Files = fileData.files && Array.isArray(fileData.files)
               ? fileData.files.filter(f =>
-                  f.name && f.name.endsWith(".mp3") && f.format && f.format.includes("MP3")
+                  f.name && f.name.toLowerCase().endsWith(".mp3") && f.format && f.format.includes("MP3")
                 )
               : [];
 
             if (mp3Files.length > 0) {
-              mp3Files.forEach(mp3 => {
-                const mp3Url = `https://archive.org/download/${identifier}/${mp3.name}`;
-                html += `
+              mp3Files.slice(0, 3).forEach(mp3 => {
+                trackCount++;
+                const mp3Url = `https://archive.org/download/${identifier}/${encodeURIComponent(mp3.name)}`;
+                const trackName = mp3.title || mp3.name.replace(/\.mp3$/i, "").replace(/[_-]+/g, " ");
+                const sizeText = formatSize(mp3.size);
+
+                cardsHtml += `
                   <li>
-                    <div class="song-info">
-                      <span class="song-title">${title}</span>
-                      <audio controls preload="none" src="${mp3Url}"></audio>
-                      <a href="${mp3Url}" class="download-btn" target="_blank">⬇️ Download MP3</a>
+                    <div class="thumb-wrap">
+                      <img class="song-thumb" src="${imageUrl}" alt="${escapeHtml(title)}" onerror="this.onerror=null;this.src='${FALLBACK_THUMB}'">
                     </div>
-                    <img class="song-thumb" src="${imageUrl}" onerror="this.onerror=null; this.src='null.png';" alt="Song Thumbnail">
+                    <div class="song-info">
+                      <div class="song-title-row">
+                        <span class="song-title" title="${escapeHtml(trackName)}">${escapeHtml(trackName)}</span>
+                      </div>
+                      <div class="song-subtitle">${escapeHtml(creator)} &bull; ${escapeHtml(title)}</div>
+                      <div class="player-shell">
+                        <audio controls preload="none" src="${mp3Url}"></audio>
+                      </div>
+                      <div class="actions-row">
+                        <div class="btn-group">
+                          <button type="button" class="download-btn" data-url="${escapeHtml(mp3Url)}" data-filename="${escapeHtml(mp3.name)}" onclick="downloadFile(this)">
+                            ${DOWNLOAD_ICON}
+                            Download MP3
+                          </button>
+                          <a class="archive-link" href="https://archive.org/details/${identifier}" target="_blank" rel="noopener">
+                            Archive Page ↗
+                          </a>
+                        </div>
+                        <div class="track-meta">
+                          <span class="format-pill">MP3</span>
+                          ${sizeText ? `<span>${sizeText}</span>` : ""}
+                        </div>
+                      </div>
+                    </div>
                   </li>`;
               });
-            } else {
-              html += `
-                <li>
-                  <div class="song-info">
-                    <span class="song-title">${title}</span>
-                    <em style="color:#64748B;">No playable MP3 found for this record.</em>
-                  </div>
-                  <img class="song-thumb" src="${imageUrl}" onerror="this.onerror=null; this.src='null.png';" alt="Song Thumbnail">
-                </li>`;
             }
           }
-          html += "</ul>";
-          resultsDiv.innerHTML = html;
+
+          if (trackCount > 0) {
+            resultsDiv.innerHTML = `
+              <div class="results-header">
+                <h3 class="results-heading">Search Results</h3>
+                <span class="results-count">${trackCount} ${trackCount === 1 ? "track" : "tracks"} found</span>
+              </div>
+              <ul>${cardsHtml}</ul>`;
+          } else {
+            resultsDiv.innerHTML = `<div class="message">😕 Items matched, but no playable MP3 files were found. Try another keyword.</div>`;
+          }
         } else {
-          resultsDiv.innerHTML = "<div class='message'>No matching songs found.</div>";
+          resultsDiv.innerHTML = `<div class="message">😕 No audio results found for <strong>"${escapeHtml(query)}"</strong>. Try a different keyword.</div>`;
         }
-      } catch (err) {
-        resultsDiv.innerHTML = "<div class='message'>❌ Error connecting to Archive.org.</div>";
-        console.error(err);
+      } catch (error) {
+        console.error(error);
+        resultsDiv.innerHTML = `<div class="message">❌ Error fetching data from Archive.org. Please try again.</div>`;
       }
     }
   </script>
+
 </body>
 </html>
