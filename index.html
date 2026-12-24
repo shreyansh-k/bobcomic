@@ -225,7 +225,7 @@
   <section class="christmas-display" id="christmas-display" aria-label="Christmas tree and image" hidden>
     <div class="christmas-tree-stage" id="christmas-tree-stage">
       <canvas class="christmas-tree-canvas" id="christmas-tree-canvas" aria-label="Interactive 3D Christmas tree"></canvas>
-      <p class="christmas-tree-status" id="christmas-tree-status" role="status">Add tree.obj to the site root to display the tree.</p>
+      <p class="christmas-tree-status" id="christmas-tree-status" role="status">Add tree.glb to the site root to display the tree.</p>
     </div>
     <img class="christmas-companion" src="christimag.png" alt="Christmas image">
   </section>
@@ -821,9 +821,9 @@
         };
 
         try {
-          const [THREE, { OBJLoader }] = await Promise.all([
+          const [THREE, { GLTFLoader }] = await Promise.all([
             import('https://esm.sh/three@0.170.0'),
-            import('https://esm.sh/three@0.170.0/examples/jsm/loaders/OBJLoader.js')
+            import('https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js')
           ]);
           const canvas = document.getElementById('christmas-tree-canvas');
           const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -872,15 +872,16 @@
             window.requestAnimationFrame(render);
           }
 
-          new OBJLoader().load(
-            new URL('tree.obj', document.baseURI).href,
-            (object) => {
+          new GLTFLoader().load(
+            new URL('tree.glb', document.baseURI).href,
+            (gltf) => {
+              const object = gltf.scene;
               const bounds = new THREE.Box3().setFromObject(object);
               const size = bounds.getSize(new THREE.Vector3());
               const largestDimension = Math.max(size.x, size.y, size.z);
               if (!Number.isFinite(largestDimension) || largestDimension === 0) {
-                setStatus('tree.obj does not contain a renderable 3D model.');
-                console.error('tree.obj does not contain a renderable 3D model.');
+                setStatus('tree.glb does not contain a renderable 3D model.');
+                console.error('tree.glb does not contain a renderable 3D model.');
                 return;
               }
 
@@ -893,8 +894,8 @@
             },
             undefined,
             (error) => {
-              setStatus('Could not load tree.obj. Add a valid OBJ file to the site root.');
-              console.error('Failed to load tree.obj:', error);
+              setStatus('Could not load tree.glb. Add a valid GLB file to the site root.');
+              console.error('Failed to load tree.glb:', error);
             }
           );
         } catch (error) {
