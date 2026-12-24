@@ -139,7 +139,7 @@
       justify-content: center;
       gap: clamp(1.5rem, 6vw, 4rem);
       max-width: 760px;
-      margin: 2rem auto;
+      margin: calc(var(--nav-height) + 1rem) auto 2rem;
       padding: 1.5rem;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -285,6 +285,23 @@
     </div>
   </nav>
 
+  <section class="christmas-display" id="christmas-display" aria-label="Christmas tree and Bob" hidden>
+    <div class="christmas-tree-stage" id="christmas-tree-stage" role="img" aria-label="A decorated 3D Christmas tree that moves with your pointer">
+      <div class="christmas-tree-model" id="christmas-tree-model">
+        <span class="christmas-tree-star" aria-hidden="true">★</span>
+        <span class="christmas-tree-layer christmas-tree-layer-one" aria-hidden="true"></span>
+        <span class="christmas-tree-layer christmas-tree-layer-two" aria-hidden="true"></span>
+        <span class="christmas-tree-layer christmas-tree-layer-three" aria-hidden="true"></span>
+        <span class="christmas-tree-trunk" aria-hidden="true"></span>
+        <span class="christmas-tree-bauble christmas-tree-bauble-one" aria-hidden="true"></span>
+        <span class="christmas-tree-bauble christmas-tree-bauble-two" aria-hidden="true"></span>
+        <span class="christmas-tree-bauble christmas-tree-bauble-three" aria-hidden="true"></span>
+        <span class="christmas-tree-bauble christmas-tree-bauble-four" aria-hidden="true"></span>
+      </div>
+    </div>
+    <img class="christmas-companion" src="christmas.png" alt="Bob dressed for Christmas">
+  </section>
+
   <header class="hero">
     <div class="hero-content">
       <h1>Welcome to Bob Comics</h1>
@@ -298,23 +315,6 @@
   </header>
 
   <main>
-    <section class="christmas-display" id="christmas-display" aria-label="Christmas tree and Bob" hidden>
-      <div class="christmas-tree-stage" id="christmas-tree-stage" role="img" aria-label="A decorated 3D Christmas tree that moves with your pointer">
-        <div class="christmas-tree-model" id="christmas-tree-model">
-          <span class="christmas-tree-star" aria-hidden="true">★</span>
-          <span class="christmas-tree-layer christmas-tree-layer-one" aria-hidden="true"></span>
-          <span class="christmas-tree-layer christmas-tree-layer-two" aria-hidden="true"></span>
-          <span class="christmas-tree-layer christmas-tree-layer-three" aria-hidden="true"></span>
-          <span class="christmas-tree-trunk" aria-hidden="true"></span>
-          <span class="christmas-tree-bauble christmas-tree-bauble-one" aria-hidden="true"></span>
-          <span class="christmas-tree-bauble christmas-tree-bauble-two" aria-hidden="true"></span>
-          <span class="christmas-tree-bauble christmas-tree-bauble-three" aria-hidden="true"></span>
-          <span class="christmas-tree-bauble christmas-tree-bauble-four" aria-hidden="true"></span>
-        </div>
-      </div>
-      <img class="christmas-companion" src="christmas.png" alt="Bob dressed for Christmas">
-    </section>
-
     <picture>
       <source media="(max-width: 768px)" srcset="customworkbannerp.png">
       <img src="customworkbanner.png" alt="Custom Work Banner" style="display: block; margin-left: auto; margin-right: auto; max-width: 100%; height: auto;">
