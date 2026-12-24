@@ -129,12 +129,8 @@
       z-index: 9999;
     }
 
-    .christmas-display[hidden] {
-      display: none;
-    }
-
     .christmas-display {
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       gap: clamp(1.5rem, 6vw, 4rem);
@@ -147,6 +143,10 @@
       background: linear-gradient(135deg, #123b2b, #16513a 55%, #8b1e2d);
       color: #fff;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    body.christmas-active .christmas-display {
+      display: flex;
     }
 
     .christmas-tree-stage {
@@ -222,7 +222,7 @@
     </div>
   </nav>
 
-  <section class="christmas-display" id="christmas-display" aria-label="Christmas tree and image" hidden>
+  <section class="christmas-display" id="christmas-display" aria-label="Christmas tree and image">
     <div class="christmas-tree-stage" id="christmas-tree-stage">
       <canvas class="christmas-tree-canvas" id="christmas-tree-canvas" aria-label="Interactive 3D Christmas tree"></canvas>
       <p class="christmas-tree-status" id="christmas-tree-status" role="status">Add tree.glb to the site root to display the tree.</p>
@@ -492,7 +492,7 @@
       if (isChristmas) {
         const christmasDisplay = document.getElementById('christmas-display');
         const treeStage = document.getElementById('christmas-tree-stage');
-        if (christmasDisplay) christmasDisplay.hidden = false;
+        if (christmasDisplay) document.body.classList.add('christmas-active');
         if (treeStage && !treeStage.dataset.viewerBound) {
           treeStage.dataset.viewerBound = 'true';
           window.loadChristmasTree(treeStage);
