@@ -36,7 +36,7 @@
       margin: 20px auto;
     }
 
-    .stats-table th, 
+    .stats-table th,
     .stats-table td {
       border: 1px solid #ccc;
       padding: 12px;
@@ -129,32 +129,38 @@
       z-index: 9999;
     }
 
+    /* 3D Model Viewer Section (bottom of hero banner) */
     .christmas-display {
-      display: none;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(1rem, 4vw, 3rem);
-      max-width: 1040px;
-      margin: calc(var(--nav-height) + 1rem) auto 2rem;
+      gap: 1rem;
+      width: calc(100% - 2rem);
+      max-width: 1200px;
+      margin: 1.5rem auto 2rem;
       padding: 1.5rem;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 1.25rem;
       background: linear-gradient(135deg, #123b2b, #16513a 55%, #8b1e2d);
       color: #fff;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
 
-    body.christmas-active .christmas-display {
-      display: flex;
+    .christmas-display-heading {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
     .christmas-tree-stage {
       position: relative;
-      flex: 1 1 580px;
-      min-width: 0;
-      height: min(62vh, 540px);
-      min-height: 360px;
+      width: 100%;
+      height: min(72vh, 640px);
+      min-height: 460px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 0.75rem;
@@ -179,7 +185,7 @@
       border-radius: 0.5rem;
       background: rgba(12, 20, 17, 0.8);
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       text-align: center;
       pointer-events: none;
       transition: opacity 300ms ease;
@@ -202,51 +208,44 @@
       padding: 8px 12px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 10px;
-      background: rgba(12, 20, 17, 0.7);
+      background: rgba(12, 20, 17, 0.75);
       color: #eef5f0;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       backdrop-filter: blur(8px);
     }
 
-    .christmas-tree-controls button {
+    .christmas-tree-controls button,
+    .christmas-tree-controls select {
       border: 0;
       border-radius: 7px;
       padding: 6px 10px;
       background: #2f6f4e;
       color: #fff;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
+      font-family: inherit;
       cursor: pointer;
     }
 
-    .christmas-tree-controls button:hover {
-      background: #3b8961;
+    .christmas-tree-controls select {
+      background: #1b2f26;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .christmas-companion {
-      flex: 0 1 230px;
-      width: min(28vw, 230px);
-      max-height: 420px;
-      object-fit: contain;
-      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.3));
+    .christmas-tree-controls button:hover,
+    .christmas-tree-controls select:hover {
+      background: #3b8961;
     }
 
     @media (max-width: 480px) {
       .christmas-display {
-        gap: 0.5rem;
-        margin: calc(var(--nav-height) + 1rem) 0.75rem 1rem;
+        width: calc(100% - 1rem);
+        margin: 1rem auto;
         padding: 0.75rem;
       }
 
       .christmas-tree-stage {
-        flex-basis: 100%;
-        height: 55vh;
-        min-height: 320px;
-      }
-
-      .christmas-companion {
-        flex-basis: auto;
-        width: min(42vw, 180px);
-        max-height: 240px;
+        height: 60vh;
+        min-height: 360px;
       }
     }
 
@@ -255,7 +254,6 @@
         transition: none;
       }
     }
-
   </style>
   <script type="importmap">
     {
@@ -267,7 +265,7 @@
   </script>
 </head>
 <body>
-  <nav class="navbar"> 
+  <nav class="navbar">
     <div class="nav-brand">
       <i class="fas fa-book-open"></i>
       <span>Bob Comics</span>
@@ -282,19 +280,6 @@
     </div>
   </nav>
 
-  <section class="christmas-display" id="christmas-display" aria-label="Christmas tree and image">
-    <div class="christmas-tree-stage" id="christmas-tree-stage">
-      <canvas class="christmas-tree-canvas" id="christmas-tree-canvas" aria-label="Interactive 3D Christmas tree"></canvas>
-      <div class="christmas-tree-controls" id="christmas-tree-controls">
-        <span>Move mouse to tilt · Drag to orbit · Scroll to zoom</span>
-        <button id="christmas-toggle-hover" type="button">Mouse Tilt: ON</button>
-        <button id="christmas-reset-view" type="button">Reset</button>
-      </div>
-      <p class="christmas-tree-status" id="christmas-tree-status" role="status">Loading tree.glb...</p>
-    </div>
-    <img class="christmas-companion" src="christimag.png" alt="Christmas image">
-  </section>
-
   <header class="hero">
     <div class="hero-content">
       <h1>Welcome to Bob Comics</h1>
@@ -306,6 +291,20 @@
       </div>
     </div>
   </header>
+
+  <section class="christmas-display" id="christmas-display" aria-label="3D model viewer">
+    <h2 class="christmas-display-heading">play with christmas items!</h2>
+    <div class="christmas-tree-stage" id="christmas-tree-stage">
+      <canvas class="christmas-tree-canvas" id="christmas-tree-canvas" aria-label="Interactive 3D model viewer"></canvas>
+      <div class="christmas-tree-controls" id="christmas-tree-controls">
+        <span>Move mouse to tilt · Drag to orbit · Scroll to zoom</span>
+        <select id="christmas-model-select" aria-label="Select 3D model"></select>
+        <button id="christmas-toggle-hover" type="button">Mouse Tilt: ON</button>
+        <button id="christmas-reset-view" type="button">Reset</button>
+      </div>
+      <p class="christmas-tree-status" id="christmas-tree-status" role="status">Loading model...</p>
+    </div>
+  </section>
 
   <main>
     <picture>
@@ -342,7 +341,7 @@
     <section class="feedback">
       <h2>⚽︎Messi Vs Ronaldo!!!⚽︎</h2>
       <p>Finally answer the question of WHO IS THE G.O.A.T🐐⚽︎.</p>
-      
+
       <table class="stats-table">
         <thead>
           <tr>
@@ -457,7 +456,6 @@
       <p>Help us make Bob's adventures even better.</p>
       <a href="feedback.htm" class="btn-secondary">Share Your Thoughts</a>
     </section>
-  
   </main>
 
   <footer>
@@ -470,8 +468,7 @@
         <p id="copyright">&copy; 2025 Bob Comics. All rights reserved.</p>
         <script>
           const year = new Date().getFullYear();
-          
-          document.getElementById("copyright").innerText = `${year} Bob Comics. All rights reserved.`
+          document.getElementById("copyright").innerText = `${year} Bob Comics. All rights reserved.`;
         </script>
       </div>
     </div>
@@ -494,11 +491,11 @@
       const messageElem = document.getElementById('specialmessage');
 
       // Set to false for production date checking
-      const FORCE_DIWALI_TEST = false; 
+      const FORCE_DIWALI_TEST = false;
 
       const isHalloween = (month === 10 && day === 31);
-      const isChristmas = (month === 12 && day === 25);
-      
+      const isChristmas = (month === 12 && (day === 23 || day === 24 || day === 25));
+
       const diwaliDates = [
         { year: 2024, month: 11, day: 1 },
         { year: 2025, month: 10, day: 20 },
@@ -525,11 +522,11 @@
             const style = document.createElement('style');
             style.id = 'halloween-grow-style';
             style.textContent = `
-              @keyframes grow { 
-                0% { transform: translate(-50%, -50%) scale(0); opacity: 0; } 
-                1% { opacity: 1; } 
-                99% { transform: translate(-50%, -50%) scale(5); opacity: 1; } 
-                100% { opacity: 0; } 
+              @keyframes grow {
+                0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+                1% { opacity: 1; }
+                99% { transform: translate(-50%, -50%) scale(5); opacity: 1; }
+                100% { opacity: 0; }
               }
             `;
             document.head.appendChild(style);
@@ -546,23 +543,15 @@
             img.id = 'halloween-growing-gif';
             img.src = "https://cdn.pixabay.com/animation/2024/10/26/02/34/02-34-35-674_512.gif";
             img.style.cssText = "position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: grow 10s forwards; pointer-events: none; z-index: 9999;";
-            
+
             img.addEventListener('animationend', () => img.remove());
             document.body.appendChild(img);
           });
         }
       }
 
-      // Christmas Event
+      // Christmas Event (Dec 23, 24, 25)
       if (isChristmas) {
-        const christmasDisplay = document.getElementById('christmas-display');
-        const treeStage = document.getElementById('christmas-tree-stage');
-        if (christmasDisplay) document.body.classList.add('christmas-active');
-        if (treeStage && !treeStage.dataset.viewerBound) {
-          treeStage.dataset.viewerBound = 'true';
-          window.loadChristmasTree(treeStage);
-        }
-
         if (messageElem && !messageElem.dataset.active) {
           messageElem.dataset.active = "true";
           messageElem.textContent = '🎅🌲🤶❄️🎄🎁☃️🍪🔔🛷🦌HAPPY CHRISTMAS FROM BOB, FRED, AND THE COPS!!!!🎅🌲🤶❄️🎄🎁☃️🍪🔔🛷🦌 P.S. - CLICK ANYWHERE TO PLAY SOUND!';
@@ -593,7 +582,7 @@
         }
       }
 
-      // Diwali Event (Rocket + Burst.gif + Click Particles + Single-Play Audio)
+      // Diwali Event
       if (isDiwali) {
         if (messageElem && !messageElem.dataset.active) {
           messageElem.dataset.active = "true";
@@ -603,8 +592,7 @@
 
         if (!window.diwaliBound) {
           window.diwaliBound = true;
-        
-          // Setup Canvas Overlay for Click Particle Bursts
+
           let canvas = document.getElementById('diwali-canvas');
           if (!canvas) {
             canvas = document.createElement('canvas');
@@ -612,17 +600,11 @@
             document.body.appendChild(canvas);
           }
 
-          // Festive Audio with Single-Play & Restart on Finish logic
           const indianmusic = new Audio("happydiwali.flac");
-          
+
           function playDiwaliMusic() {
-            // Do not restart if it is already playing
-            if (!indianmusic.paused && !indianmusic.ended) {
-              return;
-            }
-            if (indianmusic.ended) {
-              indianmusic.currentTime = 0;
-            }
+            if (!indianmusic.paused && !indianmusic.ended) return;
+            if (indianmusic.ended) indianmusic.currentTime = 0;
             indianmusic.play().catch(e => console.error("Playback blocked:", e));
           }
 
@@ -688,18 +670,18 @@
             requestAnimationFrame(renderCanvas);
           }
           renderCanvas();
-          
+
           function playBoomSound() {
             const boom = new Audio('boom.mp3');
             boom.currentTime = 0;
             boom.play().catch(e => console.error("Audio playback blocked:", e));
           }
-          
+
           function launchImageRocket(targetX, targetY, isClick = false) {
             const rocket = document.createElement('img');
             rocket.src = 'rocket.png';
             rocket.className = 'diwali-rocket';
-            
+
             const startX = targetX !== undefined ? targetX : Math.random() * (window.innerWidth * 0.8) + (window.innerWidth * 0.1);
             const startY = window.innerHeight;
             const endY = targetY !== undefined ? targetY : Math.random() * (window.innerHeight * 0.4) + 80;
@@ -719,10 +701,8 @@
                 clearInterval(flightInterval);
                 rocket.remove();
 
-                // 1. Play explosion sound
                 playBoomSound();
 
-                // 2. Spawn burst.gif
                 const burst = document.createElement('img');
                 burst.src = `burst.gif?t=${Date.now()}`;
                 burst.className = 'diwali-burst';
@@ -730,7 +710,6 @@
                 burst.style.top = `${endY}px`;
                 document.body.appendChild(burst);
 
-                // 3. Spawn particle firework burst IF triggered by click
                 if (isClick) {
                   spawnParticleBurst(startX, endY);
                 }
@@ -748,8 +727,7 @@
             setTimeout(startAutoRockets, nextInterval);
           }
           startAutoRockets();
-          
-          // Mouse Click Trigger: Plays music + Launches Rocket + burst.gif + Canvas Particles
+
           window.addEventListener('click', (e) => {
             playDiwaliMusic();
             launchImageRocket(e.clientX, e.clientY, true);
@@ -760,14 +738,14 @@
 
     document.addEventListener("DOMContentLoaded", initHolidayEvents);
     window.addEventListener("click", initHolidayEvents, { once: true });
-    
+
     function tacoCreate() {
       if (document.querySelectorAll('.taco').length >= 15) return;
 
       const taco = document.createElement("div");
       const dayEmojis = ["🍨","🎬","🌮","🌀","🧋","🍟","⚽"];
       const today = new Date();
-      
+
       const month = today.getMonth() + 1;
       const day = today.getDate();
 
@@ -872,7 +850,38 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
   <!-- Daily Poll Script -->
   <script src="poll.js"></script>
+
   <script type="module">
+    const regularModels = [
+      "otter.glb",
+      "buggati.glb",
+      "rusty-chevrolet.glb",
+      "bank.glb",
+      "lamborghini.glb",
+      "grass.glb",
+      "twin-towers.glb"
+    ];
+
+    const christmasModels = [
+      "tree.glb",
+      "santa.glb"
+    ];
+
+    function isChristmasDates() {
+      const today = new Date();
+      const month = today.getMonth() + 1;
+      const day = today.getDate();
+      return month === 12 && (day === 23 || day === 24 || day === 25);
+    }
+
+    function formatModelName(filename) {
+      return filename.replace(/\.[^/.]+$/, '');
+    }
+
+    const availableModels = isChristmasDates()
+      ? [...christmasModels, ...regularModels]
+      : [...regularModels];
+
     let christmasViewerPromise;
 
     window.loadChristmasTree = () => {
@@ -882,12 +891,21 @@
         const status = document.getElementById('christmas-tree-status');
         const toggleHoverBtn = document.getElementById('christmas-toggle-hover');
         const resetBtn = document.getElementById('christmas-reset-view');
+        const modelSelect = document.getElementById('christmas-model-select');
         const stage = document.getElementById('christmas-tree-stage');
         const setStatus = (message) => {
           status.textContent = message;
           status.hidden = false;
           status.style.opacity = '1';
         };
+
+        modelSelect.innerHTML = '';
+        availableModels.forEach((file) => {
+          const option = document.createElement('option');
+          option.value = file;
+          option.textContent = formatModelName(file);
+          modelSelect.appendChild(option);
+        });
 
         try {
           const [THREE, { OrbitControls }, { GLTFLoader }] = await Promise.all([
@@ -927,7 +945,10 @@
           const treePivot = new THREE.Group();
           scene.add(treePivot);
 
-          let tree;
+          const loader = new GLTFLoader();
+          let tree = null;
+          let loadToken = 0;
+          let hideStatusTimer = null;
           let hoverRotationEnabled = true;
           let isDragging = false;
           const pointer = { x: 0, y: 0 };
@@ -938,6 +959,77 @@
             renderer.setSize(width, height, false);
             camera.aspect = width / height;
             camera.updateProjectionMatrix();
+          }
+
+          function loadModel(filename) {
+            const currentToken = ++loadToken;
+            if (hideStatusTimer) {
+              window.clearTimeout(hideStatusTimer);
+              hideStatusTimer = null;
+            }
+
+            setStatus(`Loading ${filename}...`);
+
+            loader.load(
+              new URL(filename, document.baseURI).href,
+              (gltf) => {
+                if (currentToken !== loadToken) return;
+
+                if (tree) {
+                  treePivot.remove(tree);
+                  tree = null;
+                }
+
+                const object = gltf.scene;
+                const bounds = new THREE.Box3().setFromObject(object);
+                const size = bounds.getSize(new THREE.Vector3());
+                const largestDimension = Math.max(size.x, size.y, size.z) || 1;
+                if (!Number.isFinite(largestDimension) || largestDimension === 0) {
+                  setStatus(`${filename} does not contain a renderable 3D model.`);
+                  console.error(`${filename} does not contain a renderable 3D model.`);
+                  return;
+                }
+
+                object.scale.setScalar(2.5 / largestDimension);
+                bounds.setFromObject(object);
+                const center = bounds.getCenter(new THREE.Vector3());
+                object.position.set(-center.x, -bounds.min.y, -center.z);
+                object.traverse((child) => {
+                  if (child.isMesh) {
+                    child.castShadow = true;
+                    child.receiveShadow = true;
+                  }
+                });
+                object.userData.normalizedHeight = bounds.max.y - bounds.min.y;
+                tree = object;
+                treePivot.add(tree);
+
+                camera.position.copy(defaultCameraPosition);
+                controls.target.set(0, object.userData.normalizedHeight / 2, 0);
+                treePivot.rotation.set(0, 0, 0);
+                controls.update();
+
+                status.textContent = `${formatModelName(filename)} loaded`;
+                hideStatusTimer = window.setTimeout(() => {
+                  status.style.opacity = '0';
+                  window.setTimeout(() => {
+                    if (currentToken === loadToken) status.hidden = true;
+                  }, 300);
+                }, 1500);
+              },
+              (event) => {
+                if (currentToken !== loadToken) return;
+                if (event.total) {
+                  const percent = Math.round((event.loaded / event.total) * 100);
+                  setStatus(`Loading ${filename}... ${percent}%`);
+                }
+              },
+              (error) => {
+                if (currentToken !== loadToken) return;
+                setStatus(`Could not load ${filename}. Check that the GLB asset is available.`);
+                console.error(`Failed to load ${filename}:`, error);
+              }
+            );
           }
 
           renderer.domElement.addEventListener('pointerdown', () => {
@@ -962,6 +1054,9 @@
             pointer.y = 0;
             controls.update();
           });
+          modelSelect.addEventListener('change', (event) => {
+            loadModel(event.target.value);
+          });
           window.addEventListener('resize', resizeViewer, { passive: true });
           if ('ResizeObserver' in window) {
             new ResizeObserver(resizeViewer).observe(stage);
@@ -982,61 +1077,23 @@
 
           render();
 
-          new GLTFLoader().load(
-            new URL('tree.glb', document.baseURI).href,
-            (gltf) => {
-              const object = gltf.scene;
-              const bounds = new THREE.Box3().setFromObject(object);
-              const size = bounds.getSize(new THREE.Vector3());
-              const largestDimension = Math.max(size.x, size.y, size.z) || 1;
-              if (!Number.isFinite(largestDimension) || largestDimension === 0) {
-                setStatus('tree.glb does not contain a renderable 3D model.');
-                console.error('tree.glb does not contain a renderable 3D model.');
-                return;
-              }
-
-              object.scale.setScalar(2.5 / largestDimension);
-              bounds.setFromObject(object);
-              const center = bounds.getCenter(new THREE.Vector3());
-              object.position.set(-center.x, -bounds.min.y, -center.z);
-              object.traverse((child) => {
-                if (child.isMesh) {
-                  child.castShadow = true;
-                  child.receiveShadow = true;
-                }
-              });
-              object.userData.normalizedHeight = bounds.max.y - bounds.min.y;
-              tree = object;
-              treePivot.add(tree);
-              controls.target.set(0, object.userData.normalizedHeight / 2, 0);
-              controls.update();
-              status.textContent = 'tree.glb loaded';
-              window.setTimeout(() => {
-                status.style.opacity = '0';
-                window.setTimeout(() => {
-                  status.hidden = true;
-                }, 300);
-              }, 1500);
-            },
-            (event) => {
-              if (event.total) {
-                const percent = Math.round((event.loaded / event.total) * 100);
-                setStatus(`Loading tree.glb... ${percent}%`);
-              }
-            },
-            (error) => {
-              setStatus('Could not load tree.glb. Check that the GLB asset is available.');
-              console.error('Failed to load tree.glb:', error);
-            }
-          );
+          if (availableModels.length > 0) {
+            loadModel(availableModels[0]);
+          } else {
+            setStatus('No models available.');
+          }
         } catch (error) {
           setStatus('The 3D viewer could not start in this browser.');
-          console.error('Failed to start the Christmas tree viewer:', error);
+          console.error('Failed to start the 3D viewer:', error);
         }
       })();
 
       return christmasViewerPromise;
     };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.loadChristmasTree();
+    });
   </script>
 </body>
 </html>
